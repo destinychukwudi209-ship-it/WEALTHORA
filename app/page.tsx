@@ -1,392 +1,111 @@
-
 import Link from "next/link";
 
-const features = [
-  {
-    icon: "📈",
-    title: "Investment Plans",
-    description:
-      "Explore available plans and review their terms before making a decision.",
-  },
-  {
-    icon: "🎯",
-    title: "Earn Tasks",
-    description:
-      "Discover available activities and view their reward conditions.",
-  },
-  {
-    icon: "🤝",
-    title: "Affiliate Program",
-    description:
-      "Invite friends and learn about the affiliate reward programme.",
-  },
-  {
-    icon: "💳",
-    title: "Multiple Wallets",
-    description:
-      "Keep track of your different account balance categories.",
-  },
+const categories = [
+  { icon: "📱", title: "Electronics", note: "Phones, accessories and gadgets" },
+  { icon: "🏠", title: "Home & Living", note: "Useful items for everyday life" },
+  { icon: "👕", title: "Fashion", note: "Clothing and personal style" },
+  { icon: "🧴", title: "Beauty & Care", note: "Personal care essentials" },
 ];
 
-const faqs = [
-  {
-    question: "What is WEALTHORA?",
-    answer:
-      "WEALTHORA is a platform designed to help members explore plans, tasks, account activity and affiliate features.",
-  },
-  {
-    question: "How do I create an account?",
-    answer:
-      "Use the Create Account button to register. Follow the instructions shown during registration.",
-  },
-  {
-    question: "Where can I see my account activity?",
-    answer:
-      "After signing in, visit your dashboard and transactions area to view available account information.",
-  },
-  {
-    question: "How do I contact support?",
-    answer:
-      "Sign in and visit the Support section to access the available support options.",
-  },
+const steps = [
+  { number: "01", title: "Explore products", text: "Browse the WEALTHORA marketplace and review product details." },
+  { number: "02", title: "Purchase securely", text: "Checkout options and order confirmation will be shown before payment." },
+  { number: "03", title: "Keep your purchases", text: "Your account will have a record of products you have purchased." },
+  { number: "04", title: "Visit Daily Earn", text: "Eligible members can see approved activities and their exact reward conditions." },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-[#102c70]">
-      {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-blue-100 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-4xl font-black italic text-blue-700">
-              W↗
-            </span>
+    <main className="min-h-screen bg-[#f7f9fc] text-slate-900">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+          <Link href="/" className="flex items-center gap-3" aria-label="WEALTHORA home">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-700 text-2xl font-black text-white">W</span>
             <span>
-              <span className="block text-xl font-black tracking-tight">
-                WEALTHORA
-              </span>
-              <span className="block text-[10px] font-semibold tracking-widest text-slate-500">
-                INVEST • EARN • GROW
-              </span>
+              <span className="block text-xl font-black tracking-tight text-slate-950">WEALTHORA</span>
+              <span className="block text-[10px] font-bold tracking-[.2em] text-blue-700">SHOP • OWN • EARN</span>
             </span>
           </Link>
-
-          <nav className="hidden items-center gap-7 text-sm font-bold md:flex">
-            <a href="#home" className="hover:text-blue-600">Home</a>
-            <a href="#about" className="hover:text-blue-600">About</a>
-            <a href="#features" className="hover:text-blue-600">Features</a>
-            <a href="#faq" className="hover:text-blue-600">FAQ</a>
+          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 md:flex">
+            <a href="#categories" className="hover:text-blue-700">Categories</a>
+            <a href="#how-it-works" className="hover:text-blue-700">How it works</a>
+            <a href="#daily-earn" className="hover:text-blue-700">Daily Earn</a>
           </nav>
-
           <div className="flex items-center gap-2">
-            <Link
-              href="/login"
-              className="rounded-xl border-2 border-blue-700 px-4 py-2.5 text-sm font-bold text-blue-700"
-            >
-              Login
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-200"
-            >
-              Join
-            </Link>
+            <Link href="/login" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100">Log in</Link>
+            <Link href="/register" className="rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-800">Create account</Link>
           </div>
         </div>
       </header>
 
-      {/* Hero */}
-      <section
-        id="home"
-        className="relative overflow-hidden bg-gradient-to-br from-[#f8fbff] via-[#eaf2ff] to-[#dceaff]"
-      >
-        <div className="absolute -right-24 top-10 h-80 w-80 rounded-full bg-blue-200/50 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+      <section className="relative overflow-hidden bg-[#0b1f48] text-white">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
+        <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_.9fr] md:py-24">
           <div>
-            <span className="inline-block rounded-full bg-blue-100 px-5 py-2 text-sm font-extrabold text-blue-800">
-              WELCOME TO WEALTHORA
-            </span>
-
-            <h1 className="mt-6 text-5xl font-black leading-[1.08] tracking-tight text-[#102c70] md:text-7xl">
-              Your Growth.
-              <br />
-              Your Journey.
-              <br />
-              <span className="text-blue-600">Your Future.</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              Discover a smarter way to explore plans, manage your account,
-              complete activities and follow your WEALTHORA journey.
-            </p>
-
+            <span className="inline-flex rounded-full border border-blue-300/30 bg-blue-400/10 px-4 py-2 text-xs font-bold tracking-[.16em] text-blue-100">A NEW WAY TO SHOP</span>
+            <h1 className="mt-6 max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl md:text-6xl">Shop what you love.<br /><span className="text-cyan-300">Own what you buy.</span></h1>
+            <p className="mt-6 max-w-xl text-base leading-8 text-blue-100/85">Discover products, keep a record of what you own, and explore eligible daily activities from one WEALTHORA account.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/register"
-                className="rounded-2xl bg-blue-700 px-7 py-4 font-extrabold text-white shadow-xl shadow-blue-200 transition hover:bg-blue-800"
-              >
-                Create Account →
-              </Link>
-              <Link
-                href="/login"
-                className="rounded-2xl border-2 border-blue-700 bg-white px-7 py-4 font-extrabold text-blue-800"
-              >
-                Login
-              </Link>
+              <Link href="/register" className="rounded-xl bg-white px-6 py-3.5 font-extrabold text-blue-900 hover:bg-blue-50">Get started <span aria-hidden="true">→</span></Link>
+              <Link href="/login" className="rounded-xl border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10">Sign in</Link>
             </div>
-
-            <div className="mt-9 flex flex-wrap gap-6 text-sm font-bold text-slate-600">
-              <span>🛡️ Account Security</span>
-              <span>⚡ Easy Access</span>
-              <span>💬 Support</span>
-            </div>
+            <p className="mt-5 text-xs text-blue-200">Your existing WEALTHORA account remains your account.</p>
           </div>
-
-          {/* Original WEALTHORA app illustration */}
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute inset-5 rounded-full bg-blue-300/40 blur-3xl" />
-            <div className="relative rounded-[2.5rem] border border-white bg-white p-4 shadow-2xl shadow-blue-200">
-              <div className="rounded-[2rem] bg-gradient-to-br from-blue-800 to-blue-600 p-5 text-white">
+          <div className="mx-auto w-full max-w-md">
+            <div className="rounded-[2rem] border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur">
+              <div className="rounded-[1.5rem] bg-white p-5 text-slate-900">
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-black">W WEALTHORA</span>
-                  <span className="rounded-full bg-white/20 px-3 py-1 text-xs">
-                    Account
-                  </span>
+                  <div><p className="text-xs font-bold uppercase tracking-widest text-blue-700">Marketplace</p><p className="mt-1 text-xl font-black">Your next find</p></div>
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">WEALTHORA</span>
                 </div>
-
-                <div className="mt-9 rounded-2xl border border-white/20 bg-white/10 p-5">
-                  <p className="text-sm text-blue-100">
-                    Your account overview
-                  </p>
-                  <p className="mt-2 text-3xl font-black">
-                    Welcome!
-                  </p>
-                  <p className="mt-2 text-sm text-blue-100">
-                    Sign in to view your personal account information.
-                  </p>
-                  <Link
-                    href="/login"
-                    className="mt-5 inline-block rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-blue-800"
-                  >
-                    Open My Dashboard →
-                  </Link>
-                </div>
-
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-white p-4 text-blue-900">
-                    <span className="text-2xl">📊</span>
-                    <p className="mt-2 text-sm font-bold">Activity</p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Account updates
-                    </p>
-                  </div>
-                  <div className="rounded-2xl bg-white p-4 text-blue-900">
-                    <span className="text-2xl">👛</span>
-                    <p className="mt-2 text-sm font-bold">Wallets</p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Balance overview
-                    </p>
-                  </div>
-                  <div className="rounded-2xl bg-white p-4 text-blue-900">
-                    <span className="text-2xl">🎯</span>
-                    <p className="mt-2 text-sm font-bold">Tasks</p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Available activities
-                    </p>
-                  </div>
-                  <div className="rounded-2xl bg-white p-4 text-blue-900">
-                    <span className="text-2xl">🤝</span>
-                    <p className="mt-2 text-sm font-bold">Referrals</p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Affiliate centre
-                    </p>
-                  </div>
+                  <div className="rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-100 p-5"><div className="text-4xl">📱</div><p className="mt-4 text-sm font-extrabold">Tech & gadgets</p><p className="mt-1 text-xs text-slate-500">Explore the collection</p></div>
+                  <div className="rounded-2xl bg-gradient-to-br from-violet-50 to-pink-100 p-5"><div className="text-4xl">👟</div><p className="mt-4 text-sm font-extrabold">Fashion</p><p className="mt-1 text-xs text-slate-500">Find your style</p></div>
+                  <div className="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100 p-5"><div className="text-4xl">🏡</div><p className="mt-4 text-sm font-extrabold">Home essentials</p><p className="mt-1 text-xs text-slate-500">Make life easier</p></div>
+                  <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 p-5"><div className="text-4xl">🎁</div><p className="mt-4 text-sm font-extrabold">Daily discoveries</p><p className="mt-1 text-xs text-slate-500">New finds to explore</p></div>
                 </div>
+                <div className="mt-4 rounded-xl bg-blue-700 p-4 text-white"><p className="text-xs font-semibold text-blue-100">YOUR WEALTHORA ACCOUNT</p><p className="mt-1 font-extrabold">Shopping and account activity, together.</p></div>
               </div>
             </div>
-            <div className="absolute -bottom-5 -left-4 rounded-2xl border border-blue-100 bg-white px-5 py-3 shadow-xl">
-              <p className="text-sm font-black text-blue-800">
-                WEALTHORA
-              </p>
-              <p className="text-xs text-slate-500">Invest • Earn • Grow</p>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="mx-auto max-w-7xl px-5 py-20">
-        <div className="text-center">
-          <span className="rounded-full bg-blue-100 px-5 py-2 text-sm font-extrabold text-blue-800">
-            OUR FEATURES
-          </span>
-          <h2 className="mt-5 text-3xl font-black md:text-4xl">
-            Everything You Need
-            <br />
-            <span className="text-blue-600">In One Place</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-slate-500">
-            Explore the tools and services available through your WEALTHORA
-            account.
-          </p>
+      <section id="categories" className="mx-auto max-w-7xl px-5 py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><p className="text-xs font-extrabold tracking-[.18em] text-blue-700">BROWSE THE MARKETPLACE</p><h2 className="mt-2 text-3xl font-black tracking-tight">Explore categories</h2><p className="mt-2 text-sm text-slate-500">Product listings are being prepared for the new store.</p></div>
+          <span className="rounded-full bg-amber-50 px-4 py-2 text-xs font-bold text-amber-800">Store setup in progress</span>
         </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="rounded-3xl border border-blue-100 bg-white p-7 text-center shadow-lg shadow-blue-50 transition hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-blue-50 text-4xl">
-                {feature.icon}
-              </div>
-              <h3 className="mt-5 text-lg font-black">{feature.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-500">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category) => <div key={category.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><div className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-2xl">{category.icon}</div><h3 className="mt-5 font-extrabold">{category.title}</h3><p className="mt-1 text-sm text-slate-500">{category.note}</p></div>)}
         </div>
       </section>
 
-      {/* About */}
-      <section
-        id="about"
-        className="bg-gradient-to-r from-[#eaf2ff] to-[#f6f9ff] px-5 py-20"
-      >
-        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
-          <div className="rounded-[2rem] bg-gradient-to-br from-blue-800 to-blue-600 p-8 text-white shadow-2xl shadow-blue-200">
-            <p className="text-sm font-bold tracking-widest text-blue-200">
-              THE WEALTHORA EXPERIENCE
-            </p>
-            <h2 className="mt-5 text-4xl font-black">
-              Your account.
-              <br />
-              All in one place.
-            </h2>
-            <div className="mt-8 space-y-4">
-              {["Personal account dashboard", "Wallet and activity overview", "Notifications and support"].map((item) => (
-                <div key={item} className="flex items-center gap-3 rounded-xl bg-white/10 p-4">
-                  <span className="text-xl text-yellow-300">✓</span>
-                  <span className="font-semibold">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <span className="rounded-full bg-blue-100 px-5 py-2 text-sm font-extrabold text-blue-800">
-              ABOUT WEALTHORA
-            </span>
-            <h2 className="mt-6 text-4xl font-black leading-tight">
-              A clearer way to follow your financial journey.
-            </h2>
-            <p className="mt-5 leading-8 text-slate-600">
-              WEALTHORA brings account information, available activities,
-              notifications and support together in one convenient platform.
-            </p>
-            <p className="mt-4 leading-8 text-slate-600">
-              Review the applicable terms and conditions for each product
-              before participating. Any stated guarantee must be supported
-              by its published written terms and applicable approvals.
-            </p>
-            <Link
-              href="/register"
-              className="mt-7 inline-block rounded-xl bg-blue-700 px-7 py-4 font-extrabold text-white"
-            >
-              Get Started →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Terms notice */}
-      <section className="mx-auto max-w-7xl px-5 py-12">
-        <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6">
-          <h2 className="font-black text-amber-900">
-            Important product information
-          </h2>
-          <p className="mt-2 text-sm leading-7 text-amber-900/80">
-            Product availability, eligibility, returns, rewards and withdrawal
-            conditions are governed by the applicable written terms. Review
-            those terms and all relevant risk disclosures before making
-            financial decisions. No figures or account balances are implied
-            by this promotional preview.
-          </p>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="bg-[#f3f7ff] px-5 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
-          <div>
-            <span className="rounded-full bg-blue-100 px-5 py-2 text-sm font-extrabold text-blue-800">
-              FREQUENTLY ASKED QUESTIONS
-            </span>
-            <h2 className="mt-6 text-4xl font-black">
-              Quick Answers.
-              <br />
-              <span className="text-blue-600">Clear Information.</span>
-            </h2>
-            <p className="mt-4 leading-7 text-slate-600">
-              Find useful information about getting started and using
-              WEALTHORA.
-            </p>
-            <Link
-              href="/support"
-              className="mt-7 inline-block rounded-xl border-2 border-blue-700 px-6 py-3 font-bold text-blue-800"
-            >
-              Contact Support →
-            </Link>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-2xl border border-blue-100 bg-white p-5 shadow-sm"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold">
-                  {faq.question}
-                  <span className="text-2xl text-blue-600 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 text-sm leading-7 text-slate-600">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-[#082c80] px-5 pb-8 pt-12 text-white">
+      <section id="how-it-works" className="border-y border-slate-200 bg-white px-5 py-16">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-8 border-b border-white/20 pb-8 md:flex-row md:items-center">
-            <div>
-              <p className="text-3xl font-black italic">W↗ WEALTHORA</p>
-              <p className="mt-1 text-xs tracking-widest text-blue-200">
-                INVEST • EARN • GROW
-              </p>
-            </div>
-            <p className="font-semibold text-blue-100">
-              Your Growth. Our Priority.
-            </p>
-            <div className="flex flex-wrap gap-5 text-sm font-semibold">
-              <Link href="/support" className="hover:text-yellow-300">Support</Link>
-              <Link href="/login" className="hover:text-yellow-300">Login</Link>
-              <Link href="/register" className="hover:text-yellow-300">Register</Link>
-            </div>
+          <p className="text-xs font-extrabold tracking-[.18em] text-blue-700">SIMPLE BY DESIGN</p>
+          <h2 className="mt-2 text-3xl font-black tracking-tight">How WEALTHORA will work</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step) => <div key={step.number} className="rounded-2xl border border-slate-200 p-6"><p className="text-sm font-black text-blue-700">{step.number}</p><h3 className="mt-4 font-extrabold">{step.title}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{step.text}</p></div>)}
           </div>
-          <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-blue-200 sm:flex-row">
-            <p>© {new Date().getFullYear()} WEALTHORA. All rights reserved.</p>
-            <p>Invest • Earn • Grow</p>
-          </div>
+        </div>
+      </section>
+
+      <section id="daily-earn" className="mx-auto max-w-7xl px-5 py-16">
+        <div className="grid gap-8 rounded-3xl bg-[#eaf2ff] p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+          <div><p className="text-xs font-extrabold tracking-[.18em] text-blue-700">DAILY EARN</p><h2 className="mt-2 text-3xl font-black tracking-tight">Approved activities. Clear reward rules.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">The Daily Earn area will show eligible sponsored activities, task requirements and verified rewards. Cash rewards will only be enabled after an advertising partner explicitly approves the model and funds can be verified.</p></div>
+          <Link href="/login" className="inline-flex justify-center rounded-xl bg-blue-700 px-6 py-3.5 text-sm font-extrabold text-white hover:bg-blue-800">Access your account</Link>
+        </div>
+      </section>
+
+      <footer className="bg-[#0b1f48] px-5 py-10 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div><p className="text-xl font-black">WEALTHORA</p><p className="mt-1 text-xs tracking-[.18em] text-blue-200">SHOP • OWN • EARN</p></div>
+          <div className="flex flex-wrap gap-5 text-sm font-semibold text-blue-100"><Link href="/login">Log in</Link><Link href="/register">Create account</Link><Link href="/support">Support</Link></div>
+          <p className="text-xs text-blue-200">© {new Date().getFullYear()} WEALTHORA</p>
         </div>
       </footer>
     </main>
   );
-        }
-                
+}
