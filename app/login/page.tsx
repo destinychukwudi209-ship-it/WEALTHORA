@@ -24,10 +24,15 @@ export default function Login() {
     setGoogleLoading(true);
     setMessage("");
 
+    const callbackUrl = new URL("/auth/callback", window.location.origin);
+    const requestedPath = new URLSearchParams(window.location.search).get("next");
+    const safeRequestedPath = requestedPath && requestedPath.startsWith("/") && !requestedPath.startsWith("//") && !requestedPath.startsWith("/login") && !requestedPath.startsWith("/auth") && !requestedPath.startsWith("/admin") ? requestedPath : null;
+    if (safeRequestedPath) callbackUrl.searchParams.set("next", safeRequestedPath);
+
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: callbackUrl.toString(),
         queryParams: {
           access_type: "offline",
           prompt: "select_account",
@@ -89,8 +94,11 @@ export default function Login() {
 
       const adminRoles = ["admin", "super_admin", "finance", "support"];
 
+      const requestedPath = new URLSearchParams(window.location.search).get("next");
+      const safeRequestedPath = requestedPath && requestedPath.startsWith("/") && !requestedPath.startsWith("//") && !requestedPath.startsWith("/login") && !requestedPath.startsWith("/auth") && !requestedPath.startsWith("/admin") ? requestedPath : null;
+
       router.replace(
-        adminRoles.includes(profile.role) ? "/admin" : "/dashboard"
+        adminRoles.includes(profile.role) ? "/admin" : safeRequestedPath || "/dashboard"
       );
       router.refresh();
     } catch {
