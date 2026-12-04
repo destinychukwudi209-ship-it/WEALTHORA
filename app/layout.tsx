@@ -1,10 +1,9 @@
-
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "WEALTHORA",
-  description: "Building wealth with trust",
+  title: "WEALTHORA | Shop, Own, Earn",
+  description: "Discover products, manage your purchases and explore eligible daily activities with WEALTHORA.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#071b10",
+  themeColor: "#0b1f48",
 };
 
 export default function RootLayout({
