@@ -30,6 +30,7 @@ export default function Home() {
             <a href="#categories" className="hover:text-blue-700">Categories</a>
             <a href="#how-it-works" className="hover:text-blue-700">How it works</a>
             <a href="#daily-earn" className="hover:text-blue-700">Daily Earn</a>
+            <Link href="/help" className="hover:text-blue-700">Help & Support</Link>
           </nav>
           <div className="flex items-center gap-2">
             <Link href="/login" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100">Log in</Link>
@@ -102,7 +103,7 @@ export default function Home() {
       <footer className="bg-[#0b1f48] px-5 py-10 text-white">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div><p className="text-xl font-black">WEALTHORA</p><p className="mt-1 text-xs tracking-[.18em] text-blue-200">SHOP • OWN • EARN</p></div>
-          <div className="flex flex-wrap gap-5 text-sm font-semibold text-blue-100"><Link href="/login">Log in</Link><Link href="/register">Create account</Link><Link href="/support">Support</Link></div>
+          <div className="flex flex-wrap gap-5 text-sm font-semibold text-blue-100"><Link href="/login">Log in</Link><Link href="/register">Create account</Link><Link href="/help">Customer service & support</Link></div>
           <p className="text-xs text-blue-200">© {new Date().getFullYear()} WEALTHORA</p>
         </div>
       </footer>
